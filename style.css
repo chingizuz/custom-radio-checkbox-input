@@ -1,0 +1,182 @@
+/* RESET */
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f4f6;
+  font-family: "Inter", sans-serif;
+  padding: 20px;
+}
+
+/* FORM */
+.form {
+  max-width: 420px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px 25px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.form__title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* GROUP */
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* DIVIDER LINE */
+.divider {
+  width: 100%;
+  height: 2px;
+  background: #ddd;
+  margin: 25px 0;
+}
+
+/* HIDDEN INPUT */
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CHECKBOX */
+.check-label {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #444;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.25s;
+  background: white;
+}
+
+.check-icon {
+  font-size: 22px;
+  color: #0ca800;
+  opacity: 0;
+  transition: 0.25s;
+}
+
+/* SHOW CHECK MARK */
+.hidden-input:checked + .checkbox .check-icon {
+  opacity: 1;
+}
+
+.hidden-input:focus + .checkbox {
+  box-shadow: 0 0 6px #00aaff;
+}
+
+/* RADIO */
+.radio-label {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.radio {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #ff3d3d;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+  position: relative;
+}
+
+.radio::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #000;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 0.25s;
+}
+
+/* CHECKED */
+.hidden-input:checked + .radio {
+  border-color: #000;
+}
+
+.hidden-input:checked + .radio::after {
+  transform: scale(1);
+}
+
+.hidden-input:focus + .radio {
+  box-shadow: 0 0 10px #3b82f6;
+}
+
+/* BUTTON */
+.button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 14px;
+  font-size: 22px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  color: #333;
+  z-index: 1;
+}
+
+.button-bg {
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 100%;
+  height: 8px;
+  background: gold;
+  z-index: -1;
+  transition: 0.25s;
+}
+
+.button:hover .button-bg {
+  height: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .form {
+    padding: 20px;
+  }
+  .form__title {
+    font-size: 21px;
+  }
+  .check-label,
+  .radio-label {
+    font-size: 18px;
+  }
+  .button {
+    font-size: 20px;
+  }
+}
